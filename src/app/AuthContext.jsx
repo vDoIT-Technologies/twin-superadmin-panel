@@ -3,6 +3,7 @@ import {
   AUTH_SESSION_CHANGED_EVENT,
   authService,
   clearAuthToken,
+  loadAppEnvironment,
   persistStoredSession,
   readStoredSession,
   refreshAccessToken,
@@ -49,6 +50,7 @@ export function AuthProvider({ children }) {
       isLoggingOut: false,
       session: initialSession,
       profile: defaultProfileFromSession(initialSession),
+      appEnvironment: null,
     };
   });
 
@@ -85,6 +87,16 @@ export function AuthProvider({ children }) {
   }, [authState.isBootstrapping]);
 
   useEffect(() => {
+    let active = true;
+    loadAppEnvironment().then((env) => {
+      if (active) {
+        setAuthState((prev) => ({ ...prev, appEnvironment: env }));
+      }
+    });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
     persistStoredSession(authState.session);
   }, [authState.session]);
 
@@ -105,8 +117,6 @@ export function AuthProvider({ children }) {
     const refreshDelayMs = Math.max(expiryMs - Date.now() - TOKEN_REFRESH_LEEWAY_MS, 0);
     const timeoutId = window.setTimeout(() => {
       refreshAccessToken().catch(() => {
-        // The HTTP client clears invalid sessions and the auth sync effect
-        // below updates UI state when a refresh cannot be recovered.
       });
     }, refreshDelayMs);
 
@@ -148,6 +158,8 @@ export function AuthProvider({ children }) {
       user: authState.session?.user ?? null,
       profile: authState.profile,
       adminProduct: getAdminProduct(authState.profile?.role ?? authState.session?.user?.role),
+      appEnvironment: authState.appEnvironment,
+
       async login(credentials) {
         setAuthState((prev) => ({ ...prev, isLoading: true }));
 
@@ -222,6 +234,9 @@ export function AuthProvider({ children }) {
           await authService.logout(refreshToken);
         } finally {
           clearAuthToken();
+          
+          sessionStorage.removeItem('superadmin_delete_token');
+          
           setAuthState({
             isLoading: false,
             isLoggingOut: false,
