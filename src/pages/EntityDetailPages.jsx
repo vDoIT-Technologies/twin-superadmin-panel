@@ -1121,6 +1121,13 @@ export function UserDetailPage() {
             {isVault ? (
               <>
                 <div className="flex items-center justify-between gap-4 overflow-hidden px-5 py-3 text-xs">
+                  <span className="shrink-0 text-slate-400">Vault ID</span>
+                  <strong className="min-w-0 flex-1 select-all break-all text-right font-semibold text-slate-700">
+                    {profile?.vaultId || '-'}
+                  </strong>
+                </div>
+
+                <div className="flex items-center justify-between gap-4 overflow-hidden px-5 py-3 text-xs">
                   <span className="shrink-0 text-slate-400">Storage used</span>
                   <strong className="min-w-0 flex-1 truncate text-right font-semibold text-slate-700">
                     {formatBytes(profile?.storageUsedBytes ?? 0)}
