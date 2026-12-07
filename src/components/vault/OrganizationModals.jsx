@@ -498,8 +498,10 @@ export function AdjustWalletModal({ open, organization, currentBalance, env, onC
 
   if (!open || !organization) return null;
 
-  const parsedPoints = Number(pointsInput);
-  const isValidAmount = pointsInput.trim() !== '' && Number.isFinite(parsedPoints) && parsedPoints > 0;
+  const trimmedPoints = pointsInput.trim();
+  const isWholeIntegerString = /^\d+$/.test(trimmedPoints);
+  const parsedPoints = isWholeIntegerString ? Number(trimmedPoints) : NaN;
+  const isValidAmount = isWholeIntegerString && Number.isSafeInteger(parsedPoints) && parsedPoints > 0;
   const signedDelta = isValidAmount ? (mode === 'credit' ? parsedPoints : -parsedPoints) : 0;
   const hasCurrentBalance = currentBalance != null && Number.isFinite(Number(currentBalance));
   const projectedBalance = hasCurrentBalance ? Number(currentBalance) + signedDelta : null;
@@ -507,7 +509,7 @@ export function AdjustWalletModal({ open, organization, currentBalance, env, onC
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (!isValidAmount) {
-      setError('Enter a points amount greater than 0.');
+      setError('Enter a whole number of points greater than 0.');
       return;
     }
 
@@ -581,12 +583,14 @@ export function AdjustWalletModal({ open, organization, currentBalance, env, onC
             Points <span className="text-rose-500">*</span>
           </span>
           <input
-            type="number"
-            min="1"
-            step="1"
+            type="text"
+            inputMode="numeric"
+            pattern="[0-9]*"
             value={pointsInput}
             onChange={(event) => {
-              setPointsInput(event.target.value);
+              const nextValue = event.target.value;
+              if (!/^\d*$/.test(nextValue)) return;
+              setPointsInput(nextValue);
               setError('');
             }}
             placeholder="e.g. 5000"

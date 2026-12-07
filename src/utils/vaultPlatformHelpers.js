@@ -21,11 +21,6 @@ export const FEE_PARTY_OPTIONS = [
   { value: 'ORGANIZATION', label: 'Organization' },
 ];
 
-export const TOKEN_OPTIONS = [
-  { value: 'TWIN', label: 'TWIN' },
-  { value: 'FET', label: 'FET' },
-];
-
 export function formatOrgDate(value) {
   if (!value) return '—';
   const date = new Date(value);

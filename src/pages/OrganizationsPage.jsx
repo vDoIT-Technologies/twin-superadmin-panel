@@ -4,7 +4,6 @@ import {
   Building2,
   ChevronLeft,
   ChevronRight,
-  Coins,
   Eye,
   Plus,
   RefreshCw,
@@ -27,7 +26,6 @@ import {
   SuspendOrganizationModal,
   UnsuspendOrganizationModal,
 } from '../components/vault/OrganizationModals';
-import { TokenQuotePanel } from '../components/vault/TokenQuotePanel';
 import { getVaultApiErrorMessage, vaultPlatformService } from '../services/vaultPlatformService';
 import { formatNumber } from '../utils/dashboardUtils';
 import { useDebouncedValue } from '../utils/useDebouncedValue';
@@ -44,7 +42,6 @@ const PAGE_SIZE = 10;
 const TABS = [
   { id: 'organizations', label: 'Organizations', icon: Building2 },
   { id: 'fee-splits', label: 'Fee Split Rules', icon: SlidersHorizontal },
-  { id: 'token-quote', label: 'Token Quote', icon: Coins },
 ];
 
 function resolveInitialEnv(appEnvironment, filterEnvs) {
@@ -142,7 +139,7 @@ export function OrganizationsPage() {
               Organizations &amp; Fee Splits
             </h1>
             <p className="mt-1 text-sm leading-5 text-slate-600">
-              Manage Vault client organizations, wallet point balances, share-sale fee split rules, and token purchase quotes.
+              Manage Vault client organizations, wallet point balances, and share-sale fee split rules.
             </p>
           </div>
 
@@ -263,7 +260,7 @@ export function OrganizationsPage() {
                         <th className="px-4 py-3.5">Wallet Points</th>
                         <th className="px-4 py-3.5">Members</th>
                         <th className="px-4 py-3.5">Created</th>
-                        <th className="px-4 py-3.5 text-right">Actions</th>
+                        <th className="px-4 py-3.5 text-center">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -333,10 +330,10 @@ export function OrganizationsPage() {
                                 {formatOrgDateShort(org.createdAt)}
                               </td>
                               <td
-                                className="whitespace-nowrap px-4 py-3.5 text-right"
+                                className="whitespace-nowrap px-4 py-3.5 text-center"
                                 onClick={(event) => event.stopPropagation()}
                               >
-                                <div className="inline-flex items-center gap-1.5">
+                                <div className="inline-flex items-center justify-center gap-1.5">
                                   <button
                                     type="button"
                                     onClick={() => setSelectedOrgId(org.id)}
@@ -432,10 +429,8 @@ export function OrganizationsPage() {
             </>
           )}
         </section>
-      ) : activeTab === 'fee-splits' ? (
-        <FeeSplitRulesPanel env={activeEnv} />
       ) : (
-        <TokenQuotePanel env={activeEnv} />
+        <FeeSplitRulesPanel env={activeEnv} />
       )}
 
       {/* Organization Detail Drawer */}

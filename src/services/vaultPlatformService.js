@@ -1,9 +1,6 @@
-import axios from 'axios';
 import api from './httpClient';
 
 const VAULT_BASE_PATH = '/api/v1/vault';
-const TOKEN_QUOTE_PATH = '/api/v1/org/token-quote';
-const VAULT_CLIENT_API_BASE = import.meta.env.VITE_VAULT_API_URL || '';
 
 function unwrapResponse(response) {
   const body = response?.data;
@@ -85,9 +82,13 @@ export const vaultPlatformService = {
   },
 
   async adjustOrganizationWallet(orgId, { env, points, note } = {}) {
+    const numericPoints = Number(points);
+    if (!Number.isInteger(numericPoints) || numericPoints === 0) {
+      throw new Error('Points must be a non-zero whole number.');
+    }
     const payload = {
       env,
-      points: Number(points),
+      points: numericPoints,
       ...(note && String(note).trim() ? { note: String(note).trim() } : {}),
     };
     const response = await api.post(
@@ -130,25 +131,5 @@ export const vaultPlatformService = {
     };
     const response = await api.post(`${VAULT_BASE_PATH}/fee-split-rules`, payload);
     return unwrapWithMessage(response);
-  },
-
-  async getTokenQuote({ token, packageId, planId, quantity, env } = {}) {
-    const params = cleanParams({
-      token,
-      packageId,
-      planId,
-      quantity: planId && quantity != null && quantity !== '' ? Number(quantity) : undefined,
-      env,
-    });
-
-    if (VAULT_CLIENT_API_BASE) {
-      const response = await axios.get(`${VAULT_CLIENT_API_BASE.replace(/\/+$/, '')}${TOKEN_QUOTE_PATH}`, {
-        params,
-      });
-      return unwrapResponse(response);
-    }
-
-    const response = await api.get(TOKEN_QUOTE_PATH, { params });
-    return unwrapResponse(response);
   },
 };
