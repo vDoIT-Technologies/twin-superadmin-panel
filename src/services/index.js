@@ -36,3 +36,4 @@ export {
 } from './dropdownService';
 export { loadAppEnvironment } from './apiClient';
 export { voiceService } from './voiceService';
+export { vaultPlatformService, getVaultApiErrorMessage } from './vaultPlatformService';

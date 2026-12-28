@@ -5,7 +5,7 @@ const PRODUCT_ACCESS = {
   },
   vault: {
     label: 'Vault',
-    paths: ['/', '/profile', '/clients', '/users', '/services', '/vault', '/plans', '/usage'],
+    paths: ['/', '/profile', '/clients', '/organizations', '/users', '/services', '/vault', '/plans', '/usage'],
   },
 };
 

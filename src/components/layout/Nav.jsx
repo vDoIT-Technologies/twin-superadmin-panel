@@ -1,4 +1,4 @@
-import { Activity, Bot, Boxes, Building2, Database, LayoutDashboard, Mic, Package, ScrollText, Users, Wallet } from "lucide-react";
+import { Activity, Bot, Boxes, Building2, Database, Landmark, LayoutDashboard, Mic, Package, ScrollText, Users, Wallet } from "lucide-react";
 
 export function BrandMark() {
   return (
@@ -48,6 +48,7 @@ export const NAV_GROUPS_BY_ROLE = {
     {
       label: 'Entities', items: [
         { to: '/clients', label: 'Clients', icon: Building2 },
+        { to: '/organizations', label: 'Organizations', icon: Landmark },
         { to: '/users', label: 'Users', icon: Users },
       ]
     },
