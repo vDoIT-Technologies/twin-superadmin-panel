@@ -34,6 +34,7 @@ const breadcrumbTitles = {
   '/services': 'Services',
   '/voices': 'ElevenLabs Manager',
   '/vault': 'Vault',
+  '/organizations': 'Organizations',
   '/plans': 'Plans',
   '/financial': 'Cost & Billing',
   '/usage': 'Usage Analytics',
@@ -80,6 +81,7 @@ export function AppLayout() {
       location.pathname === route || location.pathname.startsWith(`${route}/`),
   );
   const isStandalonePage = [
+    '/organizations',
     '/plans',
     '/financial',
     '/usage',
